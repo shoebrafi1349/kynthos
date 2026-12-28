@@ -1,0 +1,128 @@
+/* Activity timeline page styles (prefixed act- so they never clash). */
+
+.act-page > :not(.kn-head) {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.act-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.act-sub {
+  color: var(--d-muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.act-list {
+  background: var(--d-surface);
+  border: 1px solid var(--d-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.act-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--d-border);
+}
+
+.act-row:last-child {
+  border-bottom: none;
+}
+
+.act-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--d-surface-2);
+  color: var(--d-muted);
+}
+
+.act-icon.act-kind-stream {
+  background: var(--d-accent-dim);
+  color: var(--d-neon);
+}
+
+.act-icon.act-kind-game {
+  background: rgba(76, 214, 160, 0.14);
+  color: var(--d-ok);
+}
+
+.act-icon.act-kind-problem {
+  background: rgba(242, 184, 75, 0.14);
+  color: var(--d-warn);
+}
+
+.act-icon.act-kind-message {
+  background: rgba(120, 170, 255, 0.14);
+  color: #8ab8ff;
+}
+
+.act-icon.act-kind-art,
+.act-icon.act-kind-device {
+  background: var(--d-surface-2);
+  color: var(--d-shine);
+}
+
+.act-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.act-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--d-text);
+  line-height: 1.3;
+}
+
+.act-detail {
+  font-size: 12px;
+  color: var(--d-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.act-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.act-thumb {
+  width: 30px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+  flex: none;
+}
+
+.act-thumb-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+}
+
+.act-time {
+  min-width: 68px;
+  text-align: right;
+  font: 12px var(--d-mono);
+  color: var(--d-muted);
+  white-space: nowrap;
+}

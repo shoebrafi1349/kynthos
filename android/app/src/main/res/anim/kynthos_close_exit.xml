@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Going back: the top screen drops a little and fades, shorter than it came in. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@interpolator/kynthos_exit" android:shareInterpolator="true" android:zAdjustment="top">
+    <alpha android:fromAlpha="1" android:toAlpha="0" android:duration="200" />
+    <translate android:fromYDelta="0" android:toYDelta="4%" android:duration="200" />
+</set>

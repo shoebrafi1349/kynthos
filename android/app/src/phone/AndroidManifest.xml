@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The phone app: widgets, launcher shortcuts and the quick settings tile. Merged over main. -->
+
+
+
+    <!-- Photos to the TV: the grid of the phone's recent pictures (asked for once, from the Photos screen). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- Wake and unlock: the fingerprint question before every unlock. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- "When I get home", only to show the Wi-Fi's name. Asked for when that switch is turned on; works without. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:remove="android:maxSdkVersion" />
+
+    <application>
+
+        <activity
+            android:name="app.kynthos.home.WakeUnlockActivity"
+            android:exported="false"
+            android:label="Wake and unlock"
+            android:screenOrientation="portrait" />
+        <service
+            android:name="app.kynthos.home.ArriveJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name="app.kynthos.home.ArriveJob$Joined"
+            android:exported="false" />
+
+        <!-- Round 65: every TV setting on one page, the TV fonts, and the Wall Studio (landscape canvas). -->
+        <activity
+            android:name="app.kynthos.home.TvSettingsActivity"
+            android:exported="false"
+            android:label="TV settings"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="app.kynthos.home.TvFontsActivity"
+            android:exported="false"
+            android:label="TV fonts"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="app.kynthos.home.WallStudioActivity"
+            android:exported="false"
+            android:label="Wall Studio"
+            android:screenOrientation="sensorLandscape" />
+
+        <!-- Kynthos home-screen widgets. -->
+        <receiver
+            android:name="app.kynthos.home.DashboardWidget"
+            android:exported="false"
+            android:label="Kynthos dashboard">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kynthos_widget_dashboard" />
+        </receiver>
+        <receiver
+            android:name="app.kynthos.home.PlayTimeWidget"
+            android:exported="false"
+            android:label="Kynthos play time">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kynthos_widget_play" />
+        </receiver>
+        <receiver
+            android:name="app.kynthos.home.GameWidget"
+            android:exported="false"
+            android:label="Kynthos game">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kynthos_widget_game" />
+        </receiver>
+        <receiver
+            android:name="app.kynthos.home.PosterWidget"
+            android:exported="false"
+            android:label="Game poster">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kynthos_widget_poster" />
+        </receiver>
+        <receiver
+            android:name="app.kynthos.home.ShelfWidget"
+            android:exported="false"
+            android:label="Kynthos shelf">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kynthos_widget_shelf" />
+        </receiver>
+        <!-- The launcher opens it when a Game or Shelf widget is added or customised. -->
+        <activity
+            android:name="app.kynthos.home.WidgetCustomiseActivity"
+            android:exported="true"
+            android:label="Customise widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="app.kynthos.home.WidgetConfigActivity"
+            android:exported="true"
+            android:label="Customise widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="app.kynthos.home.WidgetActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Launcher shortcuts land here; it only forwards a tab number to KynthosActivity. -->
+        <activity
+            android:name="app.kynthos.home.ShortcutActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+        <service
+            android:name="app.kynthos.home.KynthosTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_kynthos_tile"
+            android:label="Kynthos"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="false" />
+        </service>
+
+    </application>
+</manifest>

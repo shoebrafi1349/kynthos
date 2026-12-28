@@ -1,0 +1,250 @@
+[package]
+name = "kynthos"
+version = "0.0.1"
+description = "Kynthos"
+authors = ["Kynthos"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+tauri-helper = "0.2.1"
+chrono = "0.4.38"
+
+[profile.dev]
+debug = 0
+incremental = true
+codegen-units = 256
+
+
+[profile.release]
+incremental = false
+debug = false
+strip = "symbols"
+lto = true
+codegen-units = 1
+
+[profile.bloaty]
+debug = true
+lto = false
+strip = false
+inherits = 'release'
+
+
+[dependencies]
+zip = { version = "4", default-features = false, features = ["deflate"] }
+# Tauri plugins
+tauri = { workspace = true }
+tauri-plugin-dialog = "2.4.2"
+tauri-plugin-shell = { workspace = true }
+tauri-plugin-fs = "2.4.4"
+tauri-plugin-process = "2.3.1"
+tauri-plugin-store = "2.4.1"
+tauri-plugin-single-instance = "2.3.6"
+tauri-plugin-updater = { version = "2.9.0", features = ["rustls-tls"] }
+tauri-helper = { workspace = true }
+
+# Specta for bindings & TypeScript generation
+specta = { workspace = true }
+specta-typescript = { workspace = true }
+tauri-specta = { workspace = true }
+
+# Serialization and parsing
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+
+# Utilities
+directories = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Networking
+reqwest = { workspace = true }
+
+# Async and concurrency
+tokio = { workspace = true }
+futures = { workspace = true }
+
+# Parsing and scraping
+scraper = { workspace = true }
+regex = { workspace = true }
+
+# Logging and tracing
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+
+# Time and date
+chrono = "0.4.38"
+fs2 = "0.4"
+
+
+# Caching
+lru = "0.18.0"
+
+# Image processing
+image = { version = "0.25.4", default-features = false, features = [
+    "png",
+    "jpeg",
+    "webp",
+] }
+
+# Local Crates
+kynthos-config = { path = "./local-crates/kynthos-config" }
+kynthos-paths = { workspace = true }
+kynthos-apollo = { workspace = true }
+kynthos-catalog = { workspace = true }
+kynthos-search = { workspace = true }
+kynthos-import = { workspace = true }
+kynthos-launch = { workspace = true }
+kynthos-remote = { workspace = true }
+kynthos-setup = { workspace = true }
+kynthos-health = { workspace = true }
+kynthos-library = { path = "./local-crates/kynthos-library" }
+tauri-plugin-notification = "2.3.3"
+
+# Workspace configuration
+# WebView2 memory target while hidden (bootstrap/memory.rs); versions match Tauri's.
+[target.'cfg(windows)'.dependencies]
+clipboard-win = "5"
+webview2-com = "0.38"
+windows-core = "0.61"
+windows = { workspace = true }
+
+[workspace]
+members = [
+    ".",
+    "local-crates/kynthos-config",
+    "local-crates/kynthos-library",
+    "local-crates/kynthos-ipc",
+    "local-crates/kynthos-paths",
+    "local-crates/kynthos-apollo",
+    "local-crates/kynthos-remote",
+    "local-crates/kynthos-hub-core",
+    "local-crates/kynthos-hub",
+    "local-crates/kynthos-setup",
+    "local-crates/kynthos-health",
+    "local-crates/kynthos-catalog",
+    "local-crates/kynthos-launch",
+    "local-crates/kynthos-search",
+    "local-crates/kynthos-import",
+    "local-crates/kynthos-unlock",
+]
+resolver = "3"
+
+#TODO: Clean unused deps
+[workspace.dependencies]
+tauri = { version = "2.9.5", features = [
+    "protocol-asset",
+    "tray-icon",
+    "devtools",
+    # webviews() (settings commands)
+    "unstable",
+] }
+tauri-helper = "0.2.1"
+
+tauri-plugin-shell = "2.3.3"
+specta = { version = "2.0.0-rc.22", features = [
+    "serde",
+    "serde_json",
+    "derive",
+    "function",
+    "indexmap",
+    "chrono",
+    "url",
+    "uuid",
+] }
+
+tauri-specta = { version = "2.0.0-rc.21", features = ["derive", "typescript"] }
+specta-typescript = "0.0.9"
+
+anyhow = "1.0.100"
+
+http = "1.3.1"
+reqwest = { version = "0.12.24", features = [
+    # cookie jar and json bodies are used by kynthos-config
+    "cookies",
+    "json",
+    "stream",
+    "blocking",
+    "rustls-tls",
+    "gzip",
+    "brotli",
+    "deflate",
+    "hickory-dns",
+] }
+curl = { version = "0.4.49", features = ["static-curl"] }
+parking_lot = "0.12.5"
+tracing = "0.1.40"
+tracing-subscriber = { version = "0.3.20", features = [
+    "env-filter",
+    "json",
+    "ansi",
+] }
+tracing-appender = "0.2.3"
+tokio = { version = "1.48.0", features = ["full"] }
+serde = { version = "1.0.209", features = ["derive"] }
+serde_json = "1.0.127"
+serde_with = "3.12.0"
+directories = "6.0.0"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls",
+    # admin elevated check
+    "Win32_Security",
+    "Win32_System_Threading",
+    # process enumeration
+    "Win32_System_Diagnostics_ToolHelp",
+] }
+windows-result = "0.4.1"
+fix-path-env = { git = "https://github.com/tauri-apps/fix-path-env-rs" }
+sysinfo = { version = "0.37.2", default-features = false, features = [
+    "system",
+] }
+kynthos-config = { path = "./local-crates/kynthos-config" }
+kynthos-paths = { path = "./local-crates/kynthos-paths" }
+kynthos-apollo = { path = "./local-crates/kynthos-apollo" }
+kynthos-catalog = { path = "./local-crates/kynthos-catalog" }
+kynthos-search = { path = "./local-crates/kynthos-search" }
+kynthos-import = { path = "./local-crates/kynthos-import" }
+kynthos-launch = { path = "./local-crates/kynthos-launch" }
+kynthos-remote = { path = "./local-crates/kynthos-remote" }
+kynthos-hub-core = { path = "./local-crates/kynthos-hub-core" }
+kynthos-setup = { path = "./local-crates/kynthos-setup" }
+kynthos-health = { path = "./local-crates/kynthos-health" }
+
+hickory-resolver = { version = "0.25.2", features = ["https-ring"] }
+once_cell = "1.21.3"
+rand = { version = "0.9.4", features = ["small_rng"] }
+futures = "0.3.31"
+tokio-util = "0.7"
+
+# Hashing
+ahash = "0.8"
+sha2 = "0.10"
+
+# Time and identifiers
+chrono = "0.4"
+uuid = { version = "1.18", features = ["v4"] }
+
+# Concurrency
+crossbeam-skiplist = "0.1.3"
+
+# Parsing and scraping
+scraper = "0.25.0"
+regex = "1.12.2"
+thiserror = "2.0.12"
+
+
+[features]
+# This feature is used for production builds or when a dev server is not specified, DO NOT REMOVE!!
+custom-protocol = ["tauri/custom-protocol"]
+# Dry-run builds only: lets KYNTHOS_SETUP_MODE / KYNTHOS_SETUP_DATA_DIR work in a release build.
+test-env = ["kynthos-setup/test-env", "kynthos-remote/test-env"]
+
+# Optimize all dependencies even in debug/test builds
+[profile.dev.package."*"]
+opt-level = 2

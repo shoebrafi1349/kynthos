@@ -1,0 +1,289 @@
+/* Styles for Found games card, Missing game card, and Settings > Games drawer */
+
+.fd-card {
+  background: var(--d-surface);
+  border: 1px solid color-mix(in srgb, var(--d-accent) 32%, var(--d-border));
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fd-card button:focus-visible,
+.mg-card button:focus-visible,
+.gs-drawer button:focus-visible,
+.gs-card button:focus-visible {
+  outline: 2px solid var(--d-neon);
+  outline-offset: 2px;
+}
+
+.fd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fd-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fd-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+}
+
+.fd-cover {
+  width: 48px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--d-surface-3);
+  border: 1px solid var(--d-border);
+  flex: none;
+}
+
+.fd-cover-ph {
+  width: 48px;
+  height: 70px;
+  border-radius: 8px;
+  background: var(--d-surface-3);
+  border: 1px solid var(--d-border);
+  color: var(--d-muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.fd-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fd-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--d-text);
+  line-height: 1.3;
+}
+
+.fd-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+
+.fd-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.fd-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.fd-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--d-border);
+  background: var(--d-surface);
+  color: var(--d-muted);
+}
+
+.fd-step.active {
+  border-color: color-mix(in srgb, var(--d-neon) 45%, var(--d-border));
+  background: var(--d-accent-dim);
+  color: var(--d-shine);
+}
+
+.fd-step.done {
+  border-color: rgba(76, 214, 160, 0.35);
+  background: rgba(76, 214, 160, 0.12);
+  color: var(--d-ok);
+}
+
+.fd-step.failed {
+  border-color: rgba(255, 45, 85, 0.38);
+  background: var(--d-bad-soft);
+  color: var(--d-bad);
+}
+
+.fd-error {
+  font-size: 12.5px;
+  color: var(--d-bad);
+}
+
+.fd-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  .fd-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .fd-acts {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Missing game card on GamePage */
+.mg-card {
+  border-color: rgba(242, 184, 75, 0.4);
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.08), var(--d-surface));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mg-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--d-text);
+}
+
+.mg-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mg-note {
+  font-size: 12.5px;
+  color: var(--d-ok);
+}
+
+.mg-err {
+  font-size: 12.5px;
+  color: var(--d-bad);
+}
+
+/* Settings > Games drawer */
+.gs-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gs-section {
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gs-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gs-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--d-text);
+}
+
+.gs-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.gs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--d-border);
+}
+
+.gs-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.gs-row.uninstalled {
+  opacity: 0.55;
+}
+
+.gs-row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.gs-row-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--d-text);
+  word-break: break-word;
+}
+
+.gs-row-sub {
+  font-size: 12px;
+  color: var(--d-muted);
+  margin-top: 2px;
+}
+
+.fd-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-top-color: currentColor;
+  animation: d-spin 0.7s linear infinite;
+  display: inline-block;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-spinner {
+    animation: none;
+  }
+}

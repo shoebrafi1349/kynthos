@@ -1,0 +1,179 @@
+/* Setup assistant, health and away screens (round-12-first-run.html). Tokens only: every colour
+   comes from the --d-* variables of the active theme, so the assistant follows the theme. */
+
+.d-app.s-wizard { grid-template-columns: minmax(0, 1fr); }
+.d-app.s-wizard .d-tbar .gs-wrap { visibility: hidden; }
+
+.s-split { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 660px) minmax(34%, 1fr); }
+.s-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--d-page); }
+.s-art { position: relative; overflow: hidden; min-width: 0; }
+.s-wiz { flex: 1; min-height: 0; overflow-y: auto; padding: 28px 34px 26px; display: grid; align-content: start; grid-auto-rows: max-content; gap: 16px; }
+.s-wiz::-webkit-scrollbar { width: 8px; }
+.s-wiz::-webkit-scrollbar-thumb { background: var(--d-surface-3); border-radius: 8px; }
+
+.s-steps { display: flex; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--d-muted); flex-wrap: wrap; }
+.s-st { border-top: 3px solid rgba(255,255,255,.15); padding-top: 4px; }
+.s-st i { display: none; }
+.s-st.on, .s-st.ok { border-color: var(--d-go); }
+.s-st.on { color: var(--d-text); font-weight: 600; }
+.s-steps .s-line { display: none; }
+.s-practice { margin-left: auto; }
+
+.s-title { font-size: 30px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.s-sub { color: var(--d-muted); font-size: 14.5px; max-width: 640px; line-height: 1.55; }
+.s-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 34px; border-top: 1px solid var(--d-border); flex-wrap: wrap; }
+.s-foot .s-sp { flex: 1; }
+.d-btn.big { padding: 11px 22px; font-size: 14.5px; border-radius: 12px; }
+
+.s-three { display: grid; gap: 10px; }
+.s-pillar { background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 14px; align-content: start; }
+.s-ico { width: 38px; height: 38px; border-radius: 12px; background: var(--d-accent-dim); color: var(--d-shine); display: grid; place-items: center; }
+.s-pillar > :first-child { grid-row: span 2; align-self: center; }
+.s-pillar b { font-size: 15px; }
+.s-pillar span { color: var(--d-muted); font-size: 13px; line-height: 1.5; }
+
+.s-chk { display: grid; background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 16px; overflow: hidden; }
+.s-row { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-top: 1px solid var(--d-border); font-size: 14px; }
+.s-row:first-child { border-top: 0; }
+.s-mk { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; flex: none; }
+.s-mk.ok { background: rgba(76, 214, 160, .16); color: var(--d-ok); }
+.s-mk.todo { background: rgba(242, 184, 75, .16); color: var(--d-warn); }
+.s-mk.wait { background: var(--d-surface-2); color: var(--d-muted); }
+.s-mk.bad { background: var(--d-bad-soft); color: var(--d-bad); }
+.s-t { flex: 1; min-width: 0; }
+.s-t small { display: block; color: var(--d-muted); font-size: 12.5px; margin-top: 2px; }
+.s-res { color: var(--d-muted); font-size: 12.5px; text-align: right; }
+.s-prog { height: 8px; border-radius: 6px; background: var(--d-surface-2); overflow: hidden; margin-top: 8px; }
+.s-prog i { display: block; height: 100%; background: var(--night-3); border-radius: 6px; transition: width .4s; }
+
+.s-spin { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--d-border); border-top-color: var(--d-neon); animation: s-sp 1s linear infinite; }
+@keyframes s-sp { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .s-spin { animation-duration: 3s; } }
+
+.s-callout { display: flex; gap: 12px; align-items: flex-start; border: 1px solid color-mix(in srgb, var(--d-warn) 40%, transparent); background: color-mix(in srgb, var(--d-warn) 7%, transparent); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; }
+.s-callout.bad { border-color: color-mix(in srgb, var(--d-bad) 45%, transparent); background: color-mix(in srgb, var(--d-bad) 7%, transparent); }
+.s-callout.info { border-color: var(--d-border); background: var(--d-surface); }
+.s-callout b { display: block; margin-bottom: 2px; }
+.s-callout .s-cbody { flex: 1; min-width: 0; }
+
+.s-pairrow { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 26px; align-items: center; }
+.s-qr { background: #fff; border-radius: 16px; padding: 14px; width: 260px; height: 260px; }
+.s-qr svg { width: 100%; height: 100%; display: block; }
+.s-code { display: flex; gap: 8px; }
+.s-code i { font: 700 28px var(--d-mono); font-style: normal; width: 44px; height: 58px; border-radius: 12px; background: var(--d-surface-2); border: 1px solid var(--d-border); display: grid; place-items: center; }
+.s-devs { display: grid; gap: 8px; }
+.s-dev { display: flex; align-items: center; gap: 12px; background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 14px; padding: 10px 14px; font-size: 13.5px; }
+.s-dev .s-dic { width: 34px; height: 34px; border-radius: 10px; background: var(--d-surface-2); display: grid; place-items: center; flex: none; }
+.s-dev.found { border-color: rgba(76, 214, 160, .45); }
+.s-dev.wait { border-style: dashed; color: var(--d-muted); }
+.s-dev.ask { border-color: var(--d-neon); box-shadow: 0 0 0 3px var(--d-neon-soft); }
+
+.s-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.s-gamegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.s-gc { display: grid; gap: 6px; font-size: 12.5px; text-align: center; min-width: 0; }
+.s-gc .d-poster { width: 100%; aspect-ratio: 2 / 3; height: auto; border-radius: 12px; cursor: default; }
+.s-gc span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.s-fixgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.s-bannerwrap { padding: 16px var(--pad-x); }
+.s-banner { display: flex; gap: 16px; align-items: center; }
+.s-banner .s-cbody b { font-size: 16px; }
+
+.s-input { display: flex; gap: 8px; align-items: center; }
+.s-input .d-input { max-width: 160px; font-size: 16px; letter-spacing: .2em; }
+
+@media (max-width: 900px) {
+  .s-three, .s-two, .s-fixgrid, .s-pairrow { grid-template-columns: 1fr; }
+  .s-wiz { padding: 18px; }
+}
+
+/* A tall or narrow window: the landscape moves above the words. */
+@media (max-width: 999px), (max-aspect-ratio: 1/1) {
+  .s-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 28%) minmax(0, 1fr); }
+  .s-art { order: -1; }
+}
+@media (max-height: 640px) and (max-width: 999px) { .s-split { grid-template-rows: 90px minmax(0, 1fr); } }
+@media (max-width: 600px) { .s-wiz { padding: 16px; } .s-foot { padding: 10px 16px; } }
+
+/* The assistant opened from Settings (away from home) covers the page but leaves it mounted underneath. */
+.s-overlay { position: absolute; inset: 0; z-index: 30; background: var(--d-page); }
+
+/* Sidebar footer health dot: amber when something needs a look. */
+.d-dot.warn { background: var(--d-warn); }
+
+/* Screen 4b (Allow this device?) and the Connect dialog opened from Settings > Phone and TV. */
+.s-allow { display: grid; gap: 14px; max-width: 640px; }
+.s-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); display: grid; place-items: center; padding: 24px; }
+/* The head and the footer stay put; only the body scrolls (round-16, 1a). */
+.s-modal { width: min(880px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: var(--d-page); color: var(--d-text); font-family: var(--d-sans); border: 1px solid var(--d-border); box-shadow: 0 24px 60px rgba(0, 0, 0, .5); outline: none; }
+.s-modal.narrow { width: min(600px, 100%); }
+.s-modal.narrow .s-input, .s-modal.narrow .s-field .d-input { width: 100%; max-width: none; box-sizing: border-box; }
+.s-modal.narrow .s-bignum { font-size: 44px; letter-spacing: .18em; text-indent: .18em; }
+.s-modal-head { display: grid; gap: 8px; padding: 24px 28px 8px; flex: none; }
+.s-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; gap: 16px; align-content: start; padding: 8px 28px 16px; }
+.s-modal-body::-webkit-scrollbar { width: 8px; }
+.s-modal-body::-webkit-scrollbar-thumb { background: var(--d-surface-3); border-radius: 8px; }
+.s-modal-foot { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 28px; border-top: 1px solid var(--d-border); background: var(--d-page); }
+.s-modal-foot .s-sp { flex: 1; }
+.s-modal-title { font-size: 24px; }
+
+/* Allow this device? (round-16, 1b): the address big in an amber box, the number, the name field. */
+.s-ipbox { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: 14px; background: color-mix(in srgb, var(--d-warn) 10%, transparent); border: 1px solid color-mix(in srgb, var(--d-warn) 45%, transparent); font-size: 14px; }
+.s-ipbox b { font: 700 26px var(--d-mono); color: var(--d-warn); overflow-wrap: anywhere; text-align: right; }
+.s-bignum { font: 700 56px var(--d-mono); letter-spacing: .3em; text-indent: .3em; text-align: center; color: var(--d-text); padding: 4px 0; }
+.s-center { text-align: center; max-width: none; }
+.s-field { display: grid; gap: 6px; font-size: 13px; color: var(--d-muted); }
+.s-field .d-input { font-size: 16px; color: var(--d-text); }
+.s-field .d-input:focus { border-color: var(--d-neon); box-shadow: 0 0 0 3px var(--d-neon-soft); outline: none; }
+.s-bad { color: var(--d-bad); }
+.s-access { border: 0; margin: 0; padding: 0; min-width: 0; }
+.s-access legend { padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--d-muted); }
+.s-access-list { border: 1px solid var(--d-border); border-radius: 12px; background: var(--d-surface); overflow: hidden; }
+.s-access-opt { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; cursor: pointer; }
+.s-access-opt + .s-access-opt { border-top: 1px solid var(--d-border); }
+.s-access-opt:hover { background: var(--d-surface-2); }
+.s-access-opt.on { background: var(--d-accent-dim, var(--d-neon-soft)); }
+.s-access-opt:focus-within { outline: 2px solid var(--d-neon); outline-offset: -2px; }
+.s-access-opt input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--d-neon); outline: none; }
+.s-access-opt span { display: grid; gap: 3px; min-width: 0; }
+.s-access-opt b { font-size: 14px; color: var(--d-text); }
+.s-access-opt small, .s-access-note { font-size: 12.5px; line-height: 1.45; color: var(--d-muted); }
+.s-access-note { margin: 8px 0 0; }
+.s-guest { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--d-border); border-radius: 10px; background: var(--d-surface); font-size: 13.5px; color: var(--d-text); }
+.s-guest span { color: var(--d-muted); font-size: 12.5px; line-height: 1.45; }
+.s-tvonly { margin: 0; padding: 10px 14px; border: 1px solid var(--d-border); border-radius: 10px; background: var(--d-surface); font-size: 13.5px; color: var(--d-text); }
+.s-warnline { font-size: 13px; color: var(--d-warn); line-height: 1.45; }
+.s-new { margin-left: 8px; font: 500 11px var(--d-mono); color: var(--d-shine); }
+
+/* Health banner (round-16, 1c): the dot is amber; a note (nothing Kynthos can fix) has no button and a plain surface. */
+.s-banner > span[aria-hidden="true"] { color: var(--d-warn); font-size: 14px; }
+.s-callout.note { border-color: var(--d-border); background: var(--d-surface); }
+
+/* Settings > Downloads, "Keep free space on the drive" (round-16, 1e). */
+.s-step { display: flex; align-items: center; gap: 10px; font: 500 14px var(--d-mono); color: var(--d-text); }
+.s-stepbtn { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--d-surface-2); border: 1px solid var(--d-border); color: var(--d-text); font: 600 17px var(--d-sans); cursor: pointer; }
+.s-stepbtn:hover:not(:disabled) { border-color: var(--d-neon); }
+.s-stepbtn:focus-visible { outline: 2px solid var(--d-neon); outline-offset: 2px; }
+.s-stepbtn:disabled { opacity: .4; cursor: default; }
+.s-stepval { min-width: 120px; text-align: center; }
+
+/* Ready, "Your games" (round-16, 1d): found games, each with its own art and an Add button. */
+.s-found { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.s-fc { display: grid; border-radius: 12px; overflow: hidden; background: var(--d-surface-2); border: 1px solid var(--d-border); min-width: 0; }
+.s-fc .s-fart { display: grid; place-items: center; aspect-ratio: 2 / 3; background: var(--d-surface); color: var(--d-muted); font-size: 12.5px; text-align: center; overflow: hidden; }
+.s-fc .s-fart span { padding: 8px; overflow-wrap: anywhere; }
+.s-fc .s-fart img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s-fc .s-ftitle { padding: 6px 8px; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-fc .s-fadd { display: block; width: 100%; padding: 7px; border: 0; border-top: 1px solid var(--d-border); background: var(--d-accent-dim); color: var(--d-shine); font: 600 12.5px var(--d-sans); cursor: pointer; text-align: center; }
+.s-fc .s-fadd:hover:not(:disabled) { background: color-mix(in srgb, var(--d-accent-dim) 60%, var(--d-neon) 40%); color: #fff; }
+.s-fc .s-fadd:focus-visible { outline: 2px solid var(--d-neon); outline-offset: -2px; }
+.s-fc .s-fadd:disabled { cursor: default; }
+.s-fc.done .s-fadd { background: rgba(76, 214, 160, .12); color: var(--d-ok); }
+.s-fc.bad .s-fadd { color: var(--d-bad); }
+@media (max-width: 900px) { .s-found { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* PlayNow, "You can play now" (round-108-setup-for-anyone.html): section headings, row action group, inline art steps. */
+.s-nice-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+.s-nice-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.s-rowacts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.s-nice-inline { border-top: 1px solid var(--d-border); padding: 12px 16px 16px; background: var(--d-surface); }

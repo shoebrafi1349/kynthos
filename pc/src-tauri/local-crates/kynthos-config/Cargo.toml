@@ -1,0 +1,32 @@
+[package]
+name = "kynthos-config"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+kynthos-paths = { workspace = true }
+tauri = { workspace = true }
+tokio = { workspace = true }
+
+directories = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true }
+curl = { workspace = true }
+once_cell = { workspace = true }
+rand = { workspace = true }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+hickory-resolver = { workspace = true }
+
+specta = { workspace = true }
+
+thiserror = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = ["Win32_Storage_FileSystem"] }
+fs2 = "0.4"
+
+[dev-dependencies]
+tempfile = "3"

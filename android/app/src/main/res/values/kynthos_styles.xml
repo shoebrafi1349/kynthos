@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The TV screens (launcher, library, game page). A Material theme, because
+         their rounded pictures are ShapeableImageViews: under a platform theme
+         each one logs an exception, which is enough to stall the launcher's
+         first draw on a TV. Colours are set in code from KynthosLook. -->
+    <style name="TvTheme" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <!-- Every TV button draws its own focus; without this Android adds a pale square on top. -->
+        <item name="android:defaultFocusHighlightEnabled" tools:targetApi="26">false</item>
+    </style>
+</resources>

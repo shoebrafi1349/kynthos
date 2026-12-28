@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kynthos</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .logo {
+      width: 260px;
+      height: 260px;
+      background: url('./Square310x310Logo.png') no-repeat center center;
+      background-size: contain;
+      animation: glow 2.4s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { transform: scale(0.94); opacity: 0.85; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo"></div>
+</body>
+</html>

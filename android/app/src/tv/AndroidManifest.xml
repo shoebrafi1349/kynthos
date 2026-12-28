@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The TV app: the launcher, its services and the home-screen integration. Merged over main. -->
+
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA"/>
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA"/>
+    <!-- Lets the TV launcher hand the Home button between Kynthos and Projectivy.
+         Granted once over adb (pm grant ... WRITE_SECURE_SETTINGS); never by the user. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- The launcher's status bar shows today's data use; granted once over adb
+         (appops set ... GET_USAGE_STATS allow). Without it, just the network name. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Wake-up alarms ring on the minute. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+
+    <application>
+
+        <!-- Kynthos as the TV's home screen. The HOME alias starts disabled and is
+             enabled only on TVs, so a phone never offers Kynthos as its launcher. -->
+        <activity
+            android:name="app.kynthos.home.KynthosLauncherActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:clearTaskOnLaunch="true"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/TvTheme" />
+        <activity
+            android:name="app.kynthos.home.SaverPreviewActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/TvTheme" />
+        <activity-alias
+            android:name="app.kynthos.home.LauncherHome"
+            android:enabled="false"
+            android:exported="true"
+            android:label="Kynthos"
+            android:targetActivity="app.kynthos.home.KynthosLauncherActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Kynthos on TV: its screens, kynthos:// links, and the home-screen rows. -->
+        <!-- Read-only poster cache for the TV launcher's rows. -->
+        <provider
+            android:name="app.kynthos.home.TvArtProvider"
+            android:authorities="${applicationId}.kynthosart"
+            android:exported="true" />
+        <!-- Reads the active media sessions for the TV home's Now Playing row (needs Notification access). -->
+        <service
+            android:name="app.kynthos.home.MediaListener"
+            android:exported="false"
+            android:label="Kynthos"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name="app.kynthos.home.HomeKeyService"
+            android:exported="false"
+            android:label="@string/kynthos_home_key_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/kynthos_home_key_service" />
+        </service>
+        <!-- After an update Android can leave the Home-key service crashed; switch it off and on. -->
+        <receiver
+            android:name="app.kynthos.home.HomeKeyRepair$Receiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- TV alarm clock receiver and scheduler (Round 82). -->
+        <receiver
+            android:name="app.kynthos.home.AlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="app.kynthos.home.ALARM_TRIGGER" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="app.kynthos.home.TvSyncJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name="app.kynthos.home.TvSyncJob$Init"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.tv.action.INITIALIZE_PROGRAMS" />
+            </intent-filter>
+        </receiver>
+        <!-- Screensaver (round 29): chosen in Android's Screensaver settings, opened from Kynthos Settings. -->
+        <service
+            android:name="app.kynthos.home.KynthosDreamService"
+            android:label="Kynthos"
+            android:exported="true"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

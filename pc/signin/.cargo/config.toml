@@ -1,0 +1,3 @@
+# LogonUI must be able to load the DLL with nothing but Windows itself, so the C runtime is built in.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

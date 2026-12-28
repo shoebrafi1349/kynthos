@@ -1,0 +1,1041 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Kynthos on TV: the home-screen row refresh survives reboots. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Easy controller pairing on the TV: Kynthos scans for pads and pairs them itself. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- "Stay connected": a foreground service holding the PC's live event stream. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Kynthos installs its own updates, downloaded from Kynthos on the PC. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <!-- We don't need a MulticastLock on API level 34+ because we use NsdManager for mDNS -->
+    <uses-permission
+        android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"
+        android:maxSdkVersion="33" />
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
+    <!-- First run: scan the QR code on the PC. A device without a camera (a TV) types the code instead. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.gamepad"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.gyroscope"
+        android:required="false" />
+
+    <!-- Disable legacy input emulation on ChromeOS -->
+    <uses-feature
+        android:name="android.hardware.type.pc"
+        android:required="false"/>
+
+
+
+    <!-- The TV launcher lists every app that can be opened; Android 11+ hides
+         other apps from Kynthos unless it says which ones it needs to see. -->
+    <queries>
+        <!-- First run, away from home: see whether the Tailscale app is installed, and open it. -->
+        <package android:name="com.tailscale.ipn" />
+        <!-- Now Playing: the Spotify shortcut tiles show only when one of these is installed. -->
+        <package android:name="com.spotify.tv.android" />
+        <package android:name="com.spotify.music" />
+        <!-- The quick panel opens only once Google TV's own home app is switched off, so it must see that app. -->
+        <package android:name="com.google.android.apps.tv.launcherx" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Support Kynthos: whether the phone has a UPI app to pay with. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="upi" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".KynthosApplication"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/backup_rules_s"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:banner="@drawable/banner_kynthos_e1"
+        android:icon="@mipmap/ic_kynthos_e1"
+        android:installLocation="auto"
+        android:gwpAsanMode="always"
+        android:localeConfig="@xml/locales_config"
+        android:enableOnBackInvokedCallback="false"
+        android:theme="@style/AppTheme"
+        >
+
+        <provider
+            android:name=".PosterContentProvider"
+            android:authorities="poster.${applicationId}"
+            android:enabled="true"
+            android:exported="true">
+        </provider>
+        <receiver android:name=".StartExternalDisplayControlReceiver" />
+        <!-- Samsung multi-window support -->
+        <uses-library
+            android:name="com.sec.android.app.multiwindow"
+            android:required="false" />
+        <meta-data
+            android:name="com.sec.android.support.multiwindow"
+            android:value="true" />
+
+        <!-- Disable Game Mode downscaling since it can break our UI dialogs and doesn't benefit
+             performance much for us since we don't use GL/Vulkan for rendering anyway -->
+        <meta-data
+            android:name="com.android.graphics.intervention.wm.allowDownscale"
+            android:value="false"/>
+
+        <!-- Game Mode configuration -->
+        <meta-data
+            android:name="android.game_mode_config"
+            android:resource="@xml/game_mode_config" />
+
+        <!-- Samsung DeX support requires explicit placement of android:resizeableActivity="true"
+             in each activity even though it is implied by targeting API 24+ -->
+
+        <activity
+            android:name=".PcView"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection">
+
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+
+        </activity>
+        <!-- Kynthos tab: library and home, backed by Kynthos's remote API. -->
+        <!-- Kynthos is one app: it opens on Kynthos's Home. the stream engine's PC list (PcView)
+             is reached from the PC tab, for adding and pairing PCs. -->
+        <activity
+            android:name="app.kynthos.home.KynthosActivity"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:label="Kynthos"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize" />
+        <!-- The app's launcher entry, one per theme (E1-E8) so the icon and TV banner
+             follow the theme: KynthosLook enables the chosen one and disables the rest. -->
+        <activity-alias
+            android:name="app.kynthos.home.IconE1"
+            android:exported="true"
+            android:enabled="true"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e1"
+            android:banner="@drawable/banner_kynthos_e1"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE2"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e2"
+            android:banner="@drawable/banner_kynthos_e2"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE3"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e3"
+            android:banner="@drawable/banner_kynthos_e3"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE4"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e4"
+            android:banner="@drawable/banner_kynthos_e4"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE5"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e5"
+            android:banner="@drawable/banner_kynthos_e5"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE6"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e6"
+            android:banner="@drawable/banner_kynthos_e6"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE7"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e7"
+            android:banner="@drawable/banner_kynthos_e7"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE8"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e8"
+            android:banner="@drawable/banner_kynthos_e8"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE1Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e1_blocks"
+            android:banner="@drawable/banner_kynthos_e1"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE1Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e1_valley"
+            android:banner="@drawable/banner_kynthos_e1"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE1World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e1_world"
+            android:banner="@drawable/banner_kynthos_e1"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE2Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e2_blocks"
+            android:banner="@drawable/banner_kynthos_e2"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE2Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e2_valley"
+            android:banner="@drawable/banner_kynthos_e2"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE2World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e2_world"
+            android:banner="@drawable/banner_kynthos_e2"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE3Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e3_blocks"
+            android:banner="@drawable/banner_kynthos_e3"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE3Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e3_valley"
+            android:banner="@drawable/banner_kynthos_e3"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE3World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e3_world"
+            android:banner="@drawable/banner_kynthos_e3"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE4Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e4_blocks"
+            android:banner="@drawable/banner_kynthos_e4"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE4Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e4_valley"
+            android:banner="@drawable/banner_kynthos_e4"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE4World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e4_world"
+            android:banner="@drawable/banner_kynthos_e4"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE5Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e5_blocks"
+            android:banner="@drawable/banner_kynthos_e5"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE5Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e5_valley"
+            android:banner="@drawable/banner_kynthos_e5"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE5World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e5_world"
+            android:banner="@drawable/banner_kynthos_e5"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE6Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e6_blocks"
+            android:banner="@drawable/banner_kynthos_e6"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE6Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e6_valley"
+            android:banner="@drawable/banner_kynthos_e6"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE6World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e6_world"
+            android:banner="@drawable/banner_kynthos_e6"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE7Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e7_blocks"
+            android:banner="@drawable/banner_kynthos_e7"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE7Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e7_valley"
+            android:banner="@drawable/banner_kynthos_e7"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE7World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e7_world"
+            android:banner="@drawable/banner_kynthos_e7"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE8Blocks"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e8_blocks"
+            android:banner="@drawable/banner_kynthos_e8"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE8Valley"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e8_valley"
+            android:banner="@drawable/banner_kynthos_e8"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="app.kynthos.home.IconE8World"
+            android:exported="true"
+            android:enabled="false"
+            android:label="Kynthos"
+            android:icon="@mipmap/ic_kynthos_e8_world"
+            android:banner="@drawable/banner_kynthos_e8"
+            android:targetActivity="app.kynthos.home.KynthosActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="tv.ouya.intent.category.APP" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Pairing, opened by the fitremote://pair link in the PC app's QR code. -->
+        <activity
+            android:name="app.kynthos.home.PairActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kynthosremote" android:host="pair" />
+                <data android:scheme="fitremote" android:host="pair" />
+            </intent-filter>
+        </activity>
+        <!-- First run for a new install (phone and TV): find the PC, type the code, can't find it, connect. -->
+        <activity
+            android:name="app.kynthos.home.FindPcActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:theme="@style/TvTheme" />
+        <activity
+            android:name="app.kynthos.home.CodeEntryActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:windowSoftInputMode="stateHidden"
+            android:theme="@style/TvTheme" />
+        <activity
+            android:name="app.kynthos.home.CantFindActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:theme="@style/TvTheme" />
+        <activity
+            android:name="app.kynthos.home.QrScanActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:theme="@style/TvTheme" />
+        <activity
+            android:name="app.kynthos.home.SetupFinishActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:theme="@style/TvTheme" />
+        <!-- Small hack to support launcher shortcuts without relaunching over and over again when the back button is pressed -->
+        <activity
+            android:name=".ShortcutTrampoline"
+            android:noHistory="true"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection">
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\.art" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".AppView"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection">
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+        </activity>
+        <activity
+            android:name=".ProfilesActivity"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection"
+            android:theme="@style/SettingsTheme">
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+        </activity>
+        <activity
+            android:name=".EditProfileActivity"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection"
+            android:label="@string/title_edit_profile"
+            android:theme="@style/SettingsTheme">
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+        </activity>
+        <activity android:name=".utils.ExternalDisplayControlActivity"
+            android:exported="false"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:theme="@style/ExternalDisplayControllerTheme"/>
+        <activity
+            android:name=".preferences.StreamSettings"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection"
+            android:label="Streaming Settings"
+            android:theme="@style/SettingsTheme"
+            >
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+        </activity>
+        <activity
+            android:name=".Game"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection"
+            android:noHistory="true"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="false"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@style/StreamTheme"
+            android:preferMinimalPostProcessing="true">
+
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+
+            <!-- Special metadata for NVIDIA Shield devices to prevent input buffering
+                 and most importantly, opt out of mouse acceleration while streaming -->
+            <meta-data
+                android:name="com.nvidia.immediateInput"
+                android:value="true" />
+            <meta-data
+                android:name="com.nvidia.rawCursorInput"
+                android:value="true" />
+        </activity>
+
+        <activity
+            android:name="app.kynthos.home.LinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kynthos" />
+            </intent-filter>
+        </activity>
+        <!-- Phone alerts from the PC: an hourly check, and "Stay connected" for instant ones. -->
+        <service
+            android:name="app.kynthos.home.AlertsJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service
+            android:name="app.kynthos.home.StayConnected"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps a live connection to the user's own PC for instant alerts" />
+        </service>
+        <receiver
+            android:name="app.kynthos.home.AlertsJob$Boot"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- Stream health: the last stream's numbers and why recent ones ended. -->
+        <activity
+            android:name="app.kynthos.home.StreamHealthActivity"
+            android:exported="false"
+            android:label="Stream health" />
+        <activity
+            android:name="app.kynthos.home.PlaytimeActivity"
+            android:exported="false"
+            android:label="Playtime" />
+        <!-- TV: pair a controller (quick menu, Controllers). -->
+        <activity
+            android:name="app.kynthos.home.ControllersActivity"
+            android:exported="false"
+            android:label="Controllers"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/TvTheme" />
+        <!-- The storage planner: least played games picked until the drive is above its floor. -->
+        <activity
+            android:name="app.kynthos.home.StorageActivity"
+            android:exported="false"
+            android:label="Storage" />
+        <activity
+            android:name="app.kynthos.home.PcActivity"
+            android:exported="false"
+            android:label="PC" />
+        <activity
+            android:name="app.kynthos.home.HardwareActivity"
+            android:exported="false"
+            android:label="PC hardware" />
+        <activity
+            android:name="app.kynthos.home.PcLiveActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="PC screen" />
+        <activity
+            android:name="app.kynthos.home.PcsActivity"
+            android:exported="false"
+            android:label="PCs and pairing" />
+        <activity
+            android:name="app.kynthos.home.PhoneControllersActivity"
+            android:exported="false"
+            android:label="Controllers" />
+        <activity
+            android:name="app.kynthos.home.OnlyTvModeActivity"
+            android:exported="false"
+            android:label="Only TV mode" />
+        <!-- One of your games (round 57): hero, Play here, streaming switches, pictures, Advanced. -->
+        <activity
+            android:name="app.kynthos.home.PhoneGameActivity"
+            android:exported="false"
+            android:label="Kynthos" />
+        <!-- Round 57: a game's Advanced page (exe, shortcut, host app, uninstall). -->
+        <activity
+            android:name="app.kynthos.home.GameAdvancedActivity"
+            android:exported="false"
+            android:label="Kynthos" />
+        <!-- Round 63: the TV's cover start screen for Play on TV and Move to TV. -->
+        <activity
+            android:name="app.kynthos.home.TvStreamStartActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:label="Kynthos"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@style/TvTheme" />
+        <activity
+            android:name="app.kynthos.home.SettingsActivity"
+            android:exported="false"
+            android:label="Settings" />
+        <activity
+            android:name="app.kynthos.home.LookActivity"
+            android:exported="false"
+            android:label="Colours and icon" />
+        <activity
+            android:name="app.kynthos.home.ProblemReportActivity"
+            android:exported="false"
+            android:label="Report a problem"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="app.kynthos.home.HiddenGamesActivity"
+            android:exported="false"
+            android:label="Hidden games" />
+        <activity
+            android:name="app.kynthos.home.SupportActivity"
+            android:exported="false"
+            android:label="Support Kynthos" />
+        <!-- Only TV (phone mode for a phone used only for the TV): her home, and one page for each entry.
+             Always portrait; nothing here reaches the PC. -->
+        <activity
+            android:name="app.kynthos.home.OnlyTvActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="app.kynthos.home.OnlyTvEntryActivity"
+            android:exported="false"
+            android:label="Kynthos"
+            android:screenOrientation="portrait" />
+        <!-- The drawing board on the normal phone (the same panel Only TV uses). -->
+        <activity
+            android:name="app.kynthos.home.DrawActivity"
+            android:exported="false"
+            android:label="Draw on TV"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="app.kynthos.home.AlarmActivity"
+            android:exported="false"
+            android:label="Alarms"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="app.kynthos.home.SketchesActivity"
+            android:exported="false"
+            android:label="Sketches"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="app.kynthos.home.StreamQualityActivity"
+            android:exported="false"
+            android:label="Stream quality" />
+        <activity
+            android:name="app.kynthos.home.StreamCustomActivity"
+            android:exported="false"
+            android:label="Custom stream quality" />
+        <activity
+            android:name="app.kynthos.home.StreamConnectionActivity"
+            android:exported="false"
+            android:label="Connection" />
+        <activity
+            android:name="app.kynthos.home.StreamAllSettingsActivity"
+            android:exported="false"
+            android:label="All settings" />
+
+        <!-- "Send to PC" in Android's share sheet: files and text into the PC's shared folder. -->
+        <activity
+            android:name="app.kynthos.home.ShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="Send to PC"
+            android:icon="@mipmap/ic_kynthos_e1"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".computers.ComputerManagerService"
+            android:label="Computer Management Service" />
+        <service
+            android:name=".binding.input.driver.UsbDriverService"
+            android:label="Usb Driver Service" />
+
+        <activity
+            android:name=".HelpActivity"
+            android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true"
+            android:configChanges="mcc|mnc|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|screenSize|smallestScreenSize|layoutDirection">
+            <meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="system-default" />
+            <meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="landscape" />
+        </activity>
+
+
+        <activity android:name=".DebugInfoActivity"
+            android:launchMode="singleTask"/>
+
+        <!-- 无障碍 实体键盘 屏蔽某些快捷键 -->
+        <service
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:name="app.kynthos.stream.KeyboardAccessibilityService"
+            android:label="@string/keyboard_service_label"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/keyboard_accessibility_service" />
+        </service>
+
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_file_paths" />
+        </provider>
+
+
+    </application>
+
+</manifest>

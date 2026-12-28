@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        Cleartext stays allowed for the whole app because the game stream's own host protocol
+        starts over plain HTTP and Android cannot allow cleartext by address range. Kynthos's own
+        calls to the PC enforce the rule in code instead (KynthosApi.refuseCleartext): nothing that
+        carries a token or a pairing code goes out as plain text on the home network. There it is
+        always HTTPS pinned to the PC's certificate (KynthosPin); plain HTTP is only for the
+        away-from-home network, which is already encrypted.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

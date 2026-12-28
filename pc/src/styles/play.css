@@ -1,0 +1,357 @@
+/* Kynthos Play page styles (round 60 prototype) */
+
+/* ------------------------------------------------------------ hero */
+/* ------------------------------------------------------------ tabs */
+.pl-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.pl-tabs-right {
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------ grid and tiles */
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 14px;
+}
+
+.pl-tile {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.pl-tile-art {
+  border-radius: 11px;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  background: var(--d-surface-2);
+  transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.2s;
+  border: 1px solid var(--d-border);
+}
+
+.pl-tile:hover .pl-tile-art,
+.pl-tile:focus-visible .pl-tile-art {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--d-neon);
+}
+
+.pl-tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pl-tile-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+}
+
+.pl-tile-ph b {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  color: var(--d-text);
+  word-break: break-word;
+}
+
+.pl-tile-badge {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  font-family: var(--d-mono);
+  font-weight: 600;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 2;
+}
+
+.pl-tile-badge.live {
+  background: var(--d-ok);
+  color: #062;
+}
+
+.pl-tile-badge.up {
+  background: var(--d-warn);
+  color: #3a2a00;
+}
+
+.pl-tile-name {
+  font-size: 13px;
+  margin-top: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--d-text);
+  font-weight: 500;
+}
+
+.pl-tile-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--d-muted);
+  font-size: 11.5px;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.pl-tile-sub > span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-tile-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.pl-tile.missing .pl-tile-img,
+.pl-tile.missing .pl-tile-ph {
+  filter: grayscale(0.88);
+  opacity: 0.45;
+}
+
+.pl-tile.missing .pl-tile-name {
+  opacity: 0.72;
+}
+
+.pl-tile-missing {
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  z-index: 2;
+  max-width: calc(100% - 14px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------------------- collections, select mode & bulk */
+.pl-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pl-coll-manage {
+  margin-left: auto;
+  background: transparent;
+  border: 1px dashed var(--d-border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  color: var(--d-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.pl-coll-manage:hover {
+  color: var(--d-text);
+  border-color: var(--d-muted);
+}
+
+.pl-select-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--d-surface);
+  border: 1px solid var(--d-border);
+  font-size: 12.5px;
+  color: var(--d-muted);
+}
+
+.pl-select-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pl-tile-check {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(10, 12, 18, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: transparent;
+}
+
+.pl-tile-check.on {
+  background: var(--d-neon);
+  border-color: var(--d-neon);
+  color: #071018;
+}
+
+.pl-tile.selected .pl-tile-art {
+  box-shadow: 0 0 0 2px var(--d-neon), 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.pl-bulk-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--d-surface);
+  border: 1px solid color-mix(in srgb, var(--d-neon) 40%, var(--d-border));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pl-bulk-summary {
+  display: grid;
+  gap: 2px;
+  margin-right: 4px;
+}
+
+.pl-bulk-summary strong {
+  font-size: 13px;
+}
+
+.pl-bulk-summary small {
+  font-size: 11px;
+  color: var(--d-muted);
+}
+
+.pl-bulk-field {
+  display: grid;
+  gap: 4px;
+}
+
+.pl-bulk-field label {
+  font-size: 11px;
+  color: var(--d-muted);
+}
+
+.pl-bulk-select {
+  width: auto;
+  min-width: 132px;
+  padding: 6px 9px;
+  font-family: var(--d-sans);
+  font-size: 12.5px;
+}
+
+.pl-coll-modal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+}
+
+.pl-coll-create-box {
+  margin-top: 6px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+}
+
+.pl-swatches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pl-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.pl-swatch:hover {
+  transform: scale(1.1);
+}
+
+.pl-swatch.on {
+  box-shadow: 0 0 0 2px var(--d-surface-2), 0 0 0 4px var(--d-text);
+}
+
+.pl-pick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+  color: var(--d-text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pl-pick-row:hover {
+  border-color: var(--d-muted);
+}
+
+.pl-pick-row.on {
+  border-color: color-mix(in srgb, var(--d-neon) 55%, transparent);
+  background: color-mix(in srgb, var(--d-neon) 10%, var(--d-surface-2));
+}
+
+.pl-pick-state {
+  font-size: 11.5px;
+  color: var(--d-muted);
+}
+
+.pl-pick-row.on .pl-pick-state {
+  color: var(--d-neon);
+  font-weight: 600;
+}
+
+/* Marks on a cover bring their own ground, so they read on any art. */
+.pl-tile .pl-tile-missing {
+  background: rgba(11, 12, 20, 0.84);
+}
+
+.pl-coll-chip.on .pl-coll-dot {
+  box-shadow: 0 0 0 1.5px var(--d-ink);
+}

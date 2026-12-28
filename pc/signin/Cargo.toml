@@ -1,0 +1,35 @@
+# The Windows sign-in part of "Wake and unlock". On its own on purpose: it is not part of pc/src-tauri.
+# Run cargo from this folder, so .cargo/config.toml (static C runtime) is picked up.
+[workspace]
+resolver = "3"
+members = ["core", "provider", "setup", "wake"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+kynthos_signin_core = { path = "core" }
+windows = "0.62.2"
+windows-core = "0.62.2"
+serde = { version = "1.0.209", features = ["derive"] }
+serde_json = "1.0.127"
+zeroize = "1.8"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+undocumented_unsafe_blocks = "deny"
+
+[profile.release]
+# Unwinding stays on: the DLL catches panics so they never reach LogonUI.
+panic = "unwind"
+lto = true
+codegen-units = 1
+strip = "symbols"
+overflow-checks = true

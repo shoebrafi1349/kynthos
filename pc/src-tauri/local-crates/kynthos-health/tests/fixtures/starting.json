@@ -1,0 +1,15 @@
+﻿{
+  "Version": "1.102.2-tabcdef123",
+  "TUN": true,
+  "BackendState": "Starting",
+  "HaveNodeKey": true,
+  "AuthURL": "",
+  "TailscaleIPs": null,
+  "Self": null,
+  "Health": [],
+  "MagicDNSSuffix": "tailnet-example.ts.net",
+  "CurrentTailnet": {"Name":"user@example.com","MagicDNSSuffix":"tailnet-example.ts.net","MagicDNSEnabled":true},
+  "CertDomains": null,
+  "Peer": {},
+  "User": {}
+}

@@ -1,0 +1,23 @@
+[package]
+name = "kynthos-health"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+kynthos-paths = { workspace = true }
+kynthos-apollo = { workspace = true }
+kynthos-setup = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tauri = { workspace = true }
+specta = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, features = ["json", "blocking"] }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+uuid = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+base64 = "0.22"
+

@@ -1,0 +1,304 @@
+/* Add a game modal styles (prefixed with ag-) */
+
+.ag-container {
+  position: relative;
+  z-index: 100;
+}
+
+.ag-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.ag-box {
+  width: 640px;
+  max-width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--d-surface);
+  border: 1px solid var(--d-border);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  outline: none;
+}
+
+.ag-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ag-box::-webkit-scrollbar-thumb {
+  background: var(--d-surface-3);
+  border-radius: 6px;
+}
+
+.ag-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ag-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--d-text);
+  margin: 0 0 4px;
+}
+
+.ag-subline {
+  color: var(--d-muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.ag-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--d-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, background 0.15s;
+}
+
+.ag-close-btn:hover {
+  color: var(--d-text);
+  background: var(--d-surface-2);
+}
+
+.ag-ways {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.ag-way {
+  border: 1px solid var(--d-border);
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  background: var(--d-surface-2);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  color: var(--d-text);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ag-way:hover {
+  border-color: var(--d-muted);
+}
+
+.ag-way.on {
+  border-color: var(--d-neon);
+  background: var(--d-accent-dim);
+}
+
+.ag-glyph {
+  color: var(--d-neon);
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ag-way b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--d-text);
+}
+
+.ag-way small {
+  color: var(--d-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  display: block;
+}
+
+.ag-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ag-field {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--d-border);
+  background: var(--d-page);
+  color: var(--d-text);
+  font: 500 13.5px var(--d-sans);
+  padding: 0 12px;
+  outline: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ag-field:focus {
+  border-color: var(--d-neon);
+  box-shadow: 0 0 0 3px var(--d-neon-soft);
+}
+
+.ag-error {
+  color: var(--d-bad);
+  font-size: 12.5px;
+  padding: 8px 12px;
+  background: var(--d-bad-soft);
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--d-bad) 30%, transparent);
+}
+
+.ag-acts {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+/* Dashed box for LocalWay */
+.ag-dashed-box {
+  border: 1px dashed var(--d-border);
+  border-radius: 14px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: color-mix(in srgb, var(--d-surface-2) 50%, transparent);
+}
+
+.ag-dashed-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--d-text);
+}
+
+.ag-dashed-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Found card */
+.ag-found {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--d-border);
+  border-radius: 12px;
+  background: var(--d-surface-2);
+}
+
+.ag-found-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ag-found-title {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--d-text);
+}
+
+.ag-sub {
+  color: var(--d-muted);
+  font: 500 11.5px var(--d-mono);
+  word-break: break-all;
+}
+
+.ag-note {
+  color: var(--d-warn);
+  font-size: 11.5px;
+}
+
+.ag-source {
+  color: var(--d-muted);
+  font-size: 11.5px;
+}
+
+.ag-change {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-left: 8px;
+}
+
+/* ScanWay */
+.ag-scan-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--d-surface-2);
+  overflow: hidden;
+  margin: 12px 0 4px;
+}
+
+.ag-scan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--d-neon);
+  border-radius: 3px;
+}
+
+.ag-scan-msg {
+  color: var(--d-muted);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.ag-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d-text);
+  margin-bottom: 2px;
+}
+
+.ag-scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ag-scan-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ag-scan-list::-webkit-scrollbar-thumb {
+  background: var(--d-surface-3);
+  border-radius: 6px;
+}
+
+.ag-empty {
+  color: var(--d-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 16px 0;
+  margin: 0;
+  text-align: center;
+}

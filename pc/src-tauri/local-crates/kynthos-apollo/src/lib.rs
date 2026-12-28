@@ -1,0 +1,51 @@
+//! Fit <-> streaming host integration: adds installed games to the host, keeps names,
+//! commands, covers and orientation in sync, and builds the stream client launch files.
+
+pub mod apps;
+pub mod apps_service;
+pub mod art;
+pub mod art_cache;
+pub mod art_key;
+pub mod art_service;
+pub mod catalog_boot;
+pub mod catalog_migration;
+pub mod client;
+pub mod commands;
+pub mod covers;
+pub mod credentials;
+pub mod crop;
+pub mod discovery_add;
+pub mod error;
+pub mod exe;
+pub mod extras;
+pub mod game_edits;
+pub mod games;
+pub mod history;
+pub mod host;
+pub mod host_match;
+pub mod host_pin;
+pub mod host_sync;
+pub mod host_sync_service;
+pub mod ist;
+pub mod links;
+pub mod live;
+pub mod missing;
+pub mod perms;
+pub mod play_commands;
+pub mod play_hook;
+pub mod profile;
+pub mod safe_fetch;
+pub mod screen_guard;
+pub mod service;
+pub mod steam;
+pub mod steam_art;
+pub mod stream_plays;
+pub mod titles;
+pub mod travel;
+pub mod uninstall;
+pub mod views;
+
+pub use commands::*;
+pub use missing::Store;
+pub use play_commands::*;
+pub use service::ApolloService;

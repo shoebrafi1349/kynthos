@@ -1,0 +1,345 @@
+/* Kynthos Devices page styles */
+
+.dev-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .dev-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dev-card {
+  background: var(--d-surface);
+  border: 1px solid var(--d-border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dev-card-h {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--d-text);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dev-card-h h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--d-text);
+}
+
+.dev-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--d-border);
+  font-size: 14px;
+  color: var(--d-text);
+}
+
+.dev-row:last-child {
+  border-bottom: 0;
+}
+
+.dev-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dev-row-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--d-text);
+}
+
+.dev-row-sub {
+  display: block;
+  color: var(--d-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.dev-row-val {
+  color: var(--d-muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+  flex: none;
+}
+
+.dev-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--d-border);
+  position: relative;
+}
+
+.dev-item:last-child,
+.dev-item:has(+ .dev-foot) {
+  border-bottom: 0;
+}
+
+.dev-item.dev-asking {
+  background: color-mix(in srgb, var(--d-warn) 8%, transparent);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--d-warn) 30%, transparent);
+  margin-bottom: 8px;
+}
+
+/* A guest row keeps its two buttons on a line of their own, so the end time is never cut off. */
+.dev-guest {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.dev-guest-acts {
+  flex-basis: 100%;
+  display: flex;
+  gap: 6px;
+  padding-left: 58px;
+}
+
+.dev-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--d-surface-2);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--d-text);
+  flex: none;
+  border: 1px solid var(--d-border);
+}
+
+.dev-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.dev-name {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--d-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dev-sub {
+  color: var(--d-muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dev-pill {
+  font-family: var(--d-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: var(--d-surface-2);
+  color: var(--d-muted);
+  white-space: nowrap;
+}
+
+.dev-pill.ok {
+  color: var(--d-ok);
+  background: rgba(76, 214, 160, 0.12);
+}
+
+.dev-pill.warn {
+  color: var(--d-warn);
+  background: rgba(242, 184, 75, 0.12);
+}
+
+.dev-sub.stale {
+  color: var(--d-warn);
+  white-space: normal;
+}
+
+/* What the device may do: Play only, Full control or TV. */
+.dev-perm {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--d-surface-2);
+  color: var(--d-muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.dev-perm.ok {
+  color: var(--d-ok);
+  background: rgba(76, 214, 160, 0.12);
+}
+
+.dev-perm.warn {
+  color: var(--d-warn);
+  background: rgba(242, 184, 75, 0.12);
+}
+
+.dev-perm.full {
+  color: var(--d-shine);
+  background: var(--d-neon-soft);
+}
+
+.dev-foot {
+  border-top: 1px solid var(--d-border);
+  margin-top: 6px;
+  padding-top: 12px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.dev-foot p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--d-text);
+}
+
+.dev-quiet {
+  font-family: inherit;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--d-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dev-quiet:hover {
+  color: var(--d-bad);
+  text-decoration: underline;
+}
+
+.dev-menu-wrap {
+  position: relative;
+  flex: none;
+}
+
+.dev-menu-btn {
+  letter-spacing: 1px;
+}
+
+.dev-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  background: var(--d-surface-2);
+  border: 1px solid var(--d-border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 6px;
+  min-width: 170px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dev-menu-section-label {
+  font-family: var(--d-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--d-muted);
+  padding: 6px 8px 3px;
+}
+
+.dev-menu-item {
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--d-text);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.dev-menu-item:disabled {
+  cursor: default;
+}
+
+.dev-menu-item:hover:not(:disabled) {
+  background: var(--d-surface-3);
+}
+
+.dev-menu-item.active {
+  color: var(--d-shine);
+  font-weight: 600;
+}
+
+.dev-menu-danger {
+  color: var(--d-bad);
+}
+
+.dev-menu-danger:hover {
+  background: var(--d-bad-soft);
+  color: var(--d-bad);
+}
+
+.dev-menu-divider {
+  height: 1px;
+  background: var(--d-border);
+  margin: 4px 0;
+}
+
+.dev-rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.dev-rename-input {
+  height: 30px;
+  font-size: 13px;
+  font-family: var(--d-sans);
+}
+
+.dev-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 36px 16px;
+  color: var(--d-muted);
+}

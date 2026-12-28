@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Quick Settings tile and launcher shortcuts: the Kynthos controller in one colour, with the sun and the moon
+     as its two sticks. Tinted by the system. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <group
+        android:translateX="-18"
+        android:translateY="-19">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M30,43C35,39 42,41 47,37C49.8,34.8 51,31.8 54,31.8C57,31.8 58.2,34.8 61,37C66,41 73,39 78,43C85,49 89,66 86,74C83,80 76,78 72,71C69,66 66,64 62,64H46C42,64 39,66 36,71C32,78 25,80 22,74C19,66 23,49 30,43Z M33.1,55a5.4,5.4 0 1,0 10.8,0a5.4,5.4 0 1,0 -10.8,0z M64.6,52a5.4,5.4 0 1,0 10.8,0a5.4,5.4 0 1,0 -10.8,0z" />
+    </group>
+</vector>

@@ -1,0 +1,24 @@
+# ignore per-project build configuration
+/.cargo
+
+node_modules
+dist
+*.xml
+temp
+examples
+target
+test.json
+test_info.json
+
+# Built fan helper (pc/fan-helper/build.ps1)
+src-tauri/resources/fan-helper/*
+!src-tauri/resources/fan-helper/README.txt
+# Built sign-in part (npm run build:signin)
+src-tauri/resources/signin/*
+!src-tauri/resources/signin/README.txt
+
+# Design mock-ups (kept on disk, not in git)
+doc/mockups/
+
+# made by hand beside test programs
+.manifest

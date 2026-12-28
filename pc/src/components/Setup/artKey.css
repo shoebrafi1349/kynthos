@@ -1,0 +1,28 @@
+/* Game art without setup (round 95): the missing-pictures card, the three steps, the clipboard bar. */
+.ak-card { background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 16px; padding: 16px 18px; display: grid; gap: 4px; }
+.ak-card h4 { font-size: 16px; font-weight: 600; display: flex; gap: 10px; align-items: center; margin: 0; }
+.ak-card p { color: var(--d-muted); font-size: 13px; line-height: 1.5; margin: 0; max-width: 640px; }
+.ak-minis { display: flex; gap: 6px; margin-left: auto; }
+.ak-minis i { width: 22px; height: 33px; border-radius: 4px; background: var(--d-surface-2) center / cover; filter: grayscale(1) brightness(.5); }
+.ak-actions { display: flex; gap: 8px; margin-top: 10px; }
+.ak-how { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 10px; margin-top: 10px; }
+@media (max-width: 900px) { .ak-how { grid-template-columns: 1fr; } }
+.ak-drawer .ak-how { grid-template-columns: 1fr; }
+.ak-step { background: var(--d-surface-2); border: 1px solid var(--d-border); border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+.ak-n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--d-surface-3); font-size: 12px; font-weight: 700; }
+.ak-step.done .ak-n { background: var(--d-ok); color: #06140e; }
+.ak-step b { font-size: 13.5px; }
+.ak-step small { color: var(--d-muted); font-size: 12.5px; line-height: 1.45; }
+.ak-paste { display: flex; gap: 8px; }
+.ak-paste input { flex: 1; min-width: 0; height: 38px; border-radius: 10px; background: var(--d-page); border: 1px solid var(--d-border); color: var(--d-text); padding: 0 12px; font: 12.5px var(--d-mono); }
+.ak-paste input:focus-visible { outline: 2px solid var(--d-neon); outline-offset: 1px; }
+.ak-paste input.bad { border-color: var(--d-warn); }
+.ak-msg { font-size: 12.5px; min-height: 18px; }
+.ak-msg.ok { color: var(--d-ok); }
+.ak-msg.bad { color: var(--d-warn); }
+.ak-clip { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(76, 214, 160, .08); border: 1px solid rgba(76, 214, 160, .35); margin-top: 10px; font-size: 13px; }
+.ak-clip span { flex: 1; }
+.s-fc .s-fart .s-ini { font-size: 30px; font-weight: 700; color: rgba(255, 255, 255, .28); }
+@keyframes ak-fade { from { opacity: 0; } }
+.s-fc .s-fart img.fresh { animation: ak-fade .4s cubic-bezier(.32, .72, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .s-fc .s-fart img.fresh { animation: none; } }

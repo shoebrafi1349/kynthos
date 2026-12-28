@@ -1,0 +1,32 @@
+[package]
+name = "kynthos-apollo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+kynthos-paths = { workspace = true }
+kynthos-config = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+reqwest = { workspace = true, features = ["json"] }
+tokio = { workspace = true }
+tauri = { workspace = true }
+specta = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+directories = { workspace = true }
+uuid = { workspace = true, features = ["v4", "v5"] }
+kynthos-library = { path = "../kynthos-library" }
+kynthos-catalog = { path = "../kynthos-catalog" }
+kynthos-launch = { path = "../kynthos-launch" }
+base64 = "0.22"
+sha2 = { workspace = true }
+# Pins the host's self-signed certificate (rustls with ring, already in the build).
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+image = { version = "0.25.4", default-features = false, features = ["png", "jpeg", "webp", "ico"] }
+keyring = { version = "3", features = ["windows-native", "linux-native-sync-persistent"] }
+
+[target.'cfg(windows)'.dependencies]
+# EnumDisplayDevicesW, for the stream guard (screen_guard.rs).
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }

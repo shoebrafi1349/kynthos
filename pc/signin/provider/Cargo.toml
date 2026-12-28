@@ -1,0 +1,36 @@
+[package]
+name = "kynthos_signin"
+description = "Windows credential provider that unlocks the PC with a one-time pass from Kynthos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+kynthos_signin_core = { workspace = true, features = ["secret"] }
+windows-core.workspace = true
+zeroize.workspace = true
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Security_Authentication_Identity",
+    "Win32_Security_Credentials",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Shell",
+] }
+
+[dev-dependencies]
+# Only for the pretend sign-in screen in the tests.
+windows = { workspace = true, features = [
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "kynthos-unlock"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+# A phone's key without a phone, for the tests of the crates that use this one.
+test-key = []
+
+[dependencies]
+rand = { workspace = true }
+serde = { workspace = true }
+sha2 = { workspace = true }
+# Checks a phone's unlock signature (already in the build through rustls).
+ring = "0.17"

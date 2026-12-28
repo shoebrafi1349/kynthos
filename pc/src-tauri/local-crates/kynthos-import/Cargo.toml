@@ -1,0 +1,16 @@
+[package]
+name = "kynthos-import"
+version = "0.1.0"
+edition = "2024"
+description = "Finds games already on this PC (Steam, Epic, GOG, HoYoPlay, a chosen folder) and makes draft catalog records for the user to confirm."
+
+[dependencies]
+chrono = { workspace = true }
+kynthos-catalog = { path = "../kynthos-catalog" }
+kynthos-library = { path = "../kynthos-library" }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = ["Win32_Storage_FileSystem"] }
+winreg = "0.55"

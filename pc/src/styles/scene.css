@@ -1,0 +1,272 @@
+/* The Kynthos landscape and the mountain line (round 133). Flat, crisp layers: no glow, no blur, no idle motion. */
+
+.kn-head {
+  position: relative;
+  flex: none;
+  margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) 0;
+  padding: 68px var(--pad-x) 4px;
+  overflow: hidden;
+}
+
+.kn-strip {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 130px;
+}
+
+.kn-strip svg,
+.kn-land svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A narrow window cuts the hills at the left; the mountain keeps its size. */
+.kn-strip svg {
+  left: auto;
+  right: 0;
+  min-width: 520px;
+}
+
+.kn-head-in {
+  position: relative;
+  min-height: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.kn-head-text {
+  min-width: 0;
+}
+
+.kn-head-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--d-muted);
+}
+
+.kn-head-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kn-land {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kn-ridge {
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 44px;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The big picture of Play and the game page: art behind, cover in front, the mountain line under it. */
+.kn-hero {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(300px, 56vh, 520px);
+  margin: calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x)) 0;
+  padding: 64px var(--pad-x) 58px;
+  overflow: hidden;
+  background: var(--d-surface);
+}
+
+.kn-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 25%;
+}
+
+.kn-hero.missing .kn-hero-bg {
+  filter: grayscale(0.85);
+  opacity: 0.45;
+}
+
+.kn-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0, rgba(0, 0, 0, 0.42) 38%, transparent 72%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.66) 0, transparent 60%);
+  pointer-events: none;
+}
+
+.kn-hero-top {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.kn-hero-top.left {
+  justify-content: flex-start;
+}
+
+.kn-hero-in {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+
+.kn-cover {
+  flex: none;
+  width: 136px;
+  aspect-ratio: 2 / 3;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 14px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.16s;
+}
+
+button.kn-cover {
+  cursor: pointer;
+}
+
+button.kn-cover:hover {
+  transform: translateY(-3px);
+}
+
+.kn-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kn-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kn-hero-logo {
+  display: block;
+  width: auto;
+  max-width: min(320px, 100%);
+  max-height: 104px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+}
+
+.kn-hero-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.kn-hero-line {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kn-hero-line .d-dot {
+  margin-right: 8px;
+}
+
+.kn-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.kn-hero-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.kn-next {
+  flex: none;
+  text-align: right;
+}
+
+.kn-next p {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+
+.kn-next > div {
+  display: flex;
+  gap: 10px;
+}
+
+.kn-next .kn-cover {
+  width: 76px;
+  border-radius: 10px;
+}
+
+/* Buttons on a picture bring their own dark ground, so they read on bright art. */
+.kn-hero .d-btn:not(.primary) {
+  background: rgba(11, 12, 20, 0.74);
+}
+
+.kn-hero .d-btn:not(.primary):hover {
+  background: rgba(11, 12, 20, 0.92);
+}
+
+@media (max-width: 1080px) {
+  .kn-next {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .kn-cover {
+    width: 92px;
+  }
+
+  .kn-hero-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .kn-hero-in > .kn-cover {
+    display: none;
+  }
+}
+
+@media (max-height: 640px) {
+  .kn-hero {
+    min-height: 280px;
+  }
+
+  .kn-hero-in > .kn-cover {
+    width: 104px;
+  }
+}

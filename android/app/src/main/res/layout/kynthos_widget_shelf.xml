@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shelf 4x2: three posters side by side, each tappable. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/kynthos_widget_bg"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/w_shelf_title"
+        style="@style/WidgetMuted"
+        android:paddingStart="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/w_shelf_0"
+            style="@style/WidgetShelf" />
+
+        <ImageView
+            android:id="@+id/w_shelf_1"
+            style="@style/WidgetShelf" />
+
+        <ImageView
+            android:id="@+id/w_shelf_2"
+            style="@style/WidgetShelf" />
+    </LinearLayout>
+</LinearLayout>
