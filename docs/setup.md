@@ -14,7 +14,7 @@ home network as the PC for the first pairing, and about 20 minutes.
 
 ## 1. The PC
 
-1. Download `Kynthos-1.0.0-windows-setup.exe` from the [latest release](../../../releases/latest) and run it. Windows may
+1. Download `Kynthos-1.0.1-windows-setup.exe` from the [latest release](../../../releases/latest) and run it. Windows may
    show a blue "unknown publisher" warning, because the installer is not signed with a paid certificate. Choose **More
    info**, then **Run anyway**. You can compare the file with `SHA256SUMS.txt` on the release page first.
 2. Kynthos opens its setup. Follow it; it does the hard parts for you:
@@ -33,8 +33,12 @@ while asleep. If yours cannot, keep it awake while you want to play, or switch i
 1. On the phone, download the phone APK (`kynthos-phone-arm64-v8a-...apk` fits almost every phone) from the [latest release](../../../releases/latest) and open it. Android asks
    to allow installs from your browser: allow it, then **Install**.
 2. Open Kynthos. It looks for your PC on the home network. Tap your PC.
-3. On the PC, open **Devices** and choose to connect a device. Both screens show the same number: check it, then press
-   **Allow** on the PC. Done: your games appear on the Play tab.
+3. On the PC, setup shows a 6 digit code and a QR code. Setup already finished? Open **Devices** and press
+   **Add a phone or TV** to see them. Type the code on the phone, or tap **Scan the QR code**.
+4. Both screens now show the same new number. Check it, then press **Allow** on the PC within two minutes. Done: your
+   games appear on the Play tab.
+
+The phone says it took too long? Get a new code on the PC and try again.
 
 Cannot find the PC? Check both are on the same Wi-Fi, then type the PC's address (Kynthos for PC shows it under
 Settings, Devices).

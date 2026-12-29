@@ -488,7 +488,11 @@ mod tests {
 
         // A real signal fired underneath survives when an earlier preview expires.
         let tok2 = hold.preview(&sig("download_done"), PREVIEW_DURATION, t0, 6_000);
-        hold.hold(&sig("stream_joined"), t0 + Duration::from_millis(500), 6_500);
+        hold.hold(
+            &sig("stream_joined"),
+            t0 + Duration::from_millis(500),
+            6_500,
+        );
         assert!(hold.expire_preview(tok2, t0 + Duration::from_millis(2100)));
         assert_eq!(
             hold.newest(t0 + Duration::from_millis(2100)).map(|a| a.id),

@@ -224,6 +224,20 @@ public class PcsTest {
     }
 
     @Test
+    public void useByDefaultAlsoSwitchesToThatPc() {
+        KynthosPcs.add(c, cfg("pc1", "One", "192.168.1.1", "tok1"));
+        KynthosPcs.add(c, cfg("pc2", "Two", "192.168.1.2", "tok2"));
+        assertTrue(KynthosPcs.use(c, "pc1"));
+        KynthosPcs.setAllPcs(c, true);
+
+        assertTrue(KynthosPcs.useByDefault(c, "pc2"));
+
+        assertEquals("pc2", KynthosPcs.defaultId(c));
+        assertEquals("pc2", KynthosPcs.inUseId(c));
+        assertFalse(KynthosPcs.allPcs(c));
+    }
+
+    @Test
     public void forgetDefaultFallsBackToFirstRemaining() {
         KynthosPcs.add(c, cfg("pc1", "One", "192.168.1.1", "tok1"));
         KynthosPcs.add(c, cfg("pc2", "Two", "192.168.1.2", "tok2"));

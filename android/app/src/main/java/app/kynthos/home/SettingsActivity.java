@@ -117,7 +117,7 @@ public class SettingsActivity extends Activity {
         KynthosBlocks.row(this, rows, "Use by default", null, KynthosBlocks.value(this, isDef ? "default" : "›"))
                 .setOnClickListener(v -> {
                     d.dismiss();
-                    KynthosPcs.setDefault(this, pc.id);
+                    KynthosPcs.useByDefault(this, pc.id);
                     pendingSettingsToast = pc.name + " set as default";
                     recreate();
                 });

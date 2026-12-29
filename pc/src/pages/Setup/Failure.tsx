@@ -15,6 +15,7 @@ export default function Failure(): JSX.Element {
   const failure = () => SetupStore.status()?.failure ?? SetupStore.failure();
   const message = () => scrub(failure()?.message) || PlainWords.generic.notReady;
   const headline = () => FAILURE_HEADLINES[failure()?.code ?? ""] ?? PlainWords.generic.wentWrong;
+  const retryHint = () => (failure()?.code === "uacCancelled" ? w.retryBodyPermission : w.retryBody);
   const canRetry = () => failure()?.canRetry ?? true;
   const helpAction = () => (SetupStore.status()?.failure?.helpAction ?? null) as string | null;
 
@@ -46,7 +47,7 @@ export default function Failure(): JSX.Element {
         {message()}
       </Callout>
       <div class="s-chk">
-        <CheckRow mark={{ symbol: "1", tone: "wait" }} title={w.retryTitle} hint={w.retryBody}>
+        <CheckRow mark={{ symbol: "1", tone: "wait" }} title={w.retryTitle} hint={retryHint()}>
           <button class="d-btn primary" disabled={!canRetry()} onClick={() => void SetupStore.retry()}>
             {w.retryButton}
           </button>

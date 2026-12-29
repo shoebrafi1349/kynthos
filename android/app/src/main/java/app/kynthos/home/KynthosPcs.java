@@ -295,6 +295,13 @@ public final class KynthosPcs {
         }
     }
 
+    /** "Use by default": this PC becomes the default and the one in use right away. */
+    public static boolean useByDefault(Context context, String id) {
+        if (!setDefault(context, id)) return false;
+        setAllPcs(context, false);
+        return use(context, id);
+    }
+
     public static boolean setDefault(Context context, String id) {
         if (id == null || id.isEmpty()) return false;
         migrate(context);

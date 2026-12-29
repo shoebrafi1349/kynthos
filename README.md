@@ -52,7 +52,7 @@ Full walk-through, including playing away from home: **[setup guide](docs/setup.
 
 | File | For |
 |---|---|
-| `Kynthos-1.0.0-windows-setup.exe` | Windows 10 (1809 or newer) or 11, 64-bit |
+| `Kynthos-1.0.1-windows-setup.exe` | Windows 10 (1809 or newer) or 11, 64-bit |
 | `kynthos-phone-arm64-v8a-...apk` | Almost every Android phone |
 | `kynthos-phone-armeabi-v7a-...apk` | Older 32-bit phones |
 | `kynthos-tv-armeabi-v7a-...apk` | Most Android TV and Google TV devices |

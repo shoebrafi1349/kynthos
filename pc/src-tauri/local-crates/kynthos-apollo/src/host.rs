@@ -123,12 +123,24 @@ pub fn parse_image_path(stdout: &str) -> Option<PathBuf> {
                         }
                     }
                     let path = PathBuf::from(path_str);
-                    return path.parent().map(|p| p.to_path_buf());
+                    return path.parent().map(engine_folder);
                 }
             }
         }
     }
     None
+}
+
+/// Apollo and Vibepollo run their service from a `tools` folder inside the engine's own folder, which
+/// is where `config`, `assets` and `sunshine.exe` are.
+fn engine_folder(service_dir: &Path) -> PathBuf {
+    let in_tools = service_dir
+        .file_name()
+        .is_some_and(|n| n.eq_ignore_ascii_case("tools"));
+    match service_dir.parent() {
+        Some(parent) if in_tools => parent.to_path_buf(),
+        _ => service_dir.to_path_buf(),
+    }
 }
 
 static CACHE: std::sync::RwLock<Option<HostInfo>> = std::sync::RwLock::new(None);
@@ -203,8 +215,11 @@ pub fn detect(probe: &dyn HostProbe) -> HostInfo {
             detected_service = "ApolloService".to_string();
         }
     } else if let Some(ad) = apollo_dir {
-        detected_kind = HostKind::Apollo;
         detected_config_dir = ad.join("config");
+        // Vibepollo keeps Apollo's service name; its own state file tells them apart.
+        if probe.exists(&detected_config_dir.join("vibeshine_state.json")) {
+            detected_kind = HostKind::Vibepollo;
+        }
         detected_service = "ApolloService".to_string();
     }
 
@@ -389,6 +404,35 @@ mod tests {
         probe.override_file = Some(r#"{"kind":"#.into()); // invalid json
         let info = detect(&probe);
         assert_eq!(info, HostInfo::apollo_default());
+    }
+
+    #[test]
+    fn vibepollo_under_the_apollo_service_name_is_recognised() {
+        let mut probe = FakeProbe {
+            services: HashMap::new(),
+            exists: HashSet::new(),
+            override_file: None,
+        };
+        probe
+            .services
+            .insert("ApolloService".into(), PathBuf::from(r"C:\A"));
+        probe
+            .exists
+            .insert(PathBuf::from(r"C:\A\config\vibeshine_state.json"));
+        let info = detect(&probe);
+        assert_eq!(info.kind, HostKind::Vibepollo);
+        assert_eq!(info.service_name, "ApolloService");
+        assert_eq!(info.install_dir(), PathBuf::from(r"C:\A"));
+    }
+
+    #[test]
+    fn a_service_in_the_tools_folder_gives_the_engine_folder() {
+        assert_eq!(
+            parse_image_path(
+                r#"  ImagePath    REG_EXPAND_SZ    "C:\Program Files\Apollo\tools\sunshinesvc.exe" --service"#
+            ),
+            Some(PathBuf::from(r"C:\Program Files\Apollo"))
+        );
     }
 
     #[test]

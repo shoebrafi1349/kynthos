@@ -6,7 +6,7 @@ use chrono::{DateTime, Utc};
 use kynthos_catalog::Source;
 
 use crate::Found;
-use crate::common::{folder_key, make_found, win_path};
+use crate::common::{folder_key, is_not_a_game, make_found, win_path};
 use crate::vdf;
 
 /// Steamworks Common Redistributables and SteamVR are tools, not games.
@@ -43,7 +43,9 @@ fn library_paths(steam_root: &Path) -> Vec<PathBuf> {
 
 fn is_tool(app_id: u32, name: &str) -> bool {
     let lower = name.to_lowercase();
-    TOOL_APP_IDS.contains(&app_id) || TOOL_NAME_PREFIXES.iter().any(|p| lower.starts_with(p))
+    TOOL_APP_IDS.contains(&app_id)
+        || TOOL_NAME_PREFIXES.iter().any(|p| lower.starts_with(p))
+        || is_not_a_game(name)
 }
 
 fn read_manifest(library: &Path, manifest: &Path, now: DateTime<Utc>) -> Option<Found> {
@@ -140,6 +142,14 @@ mod tests {
             &acf(1, "Proton 9.0", "Proton 9.0"),
         );
         t.exe("Steam/steamapps/common/Proton 9.0/proton.exe", 10);
+        t.write(
+            "Steam/steamapps/appmanifest_431960.acf",
+            &acf(431960, "Wallpaper Engine", "wallpaper_engine"),
+        );
+        t.exe(
+            "Steam/steamapps/common/wallpaper_engine/wallpaper64.exe",
+            2_000_000,
+        );
         t.write(
             "Steam/steamapps/appmanifest_10.acf",
             &acf(10, "Big Game", "BigGame"),

@@ -39,6 +39,7 @@ pub fn custom_folder(dir: &Path) -> Vec<Found> {
         .into_iter()
         .filter_map(|sub| crate::from_path(&sub))
         .filter(|found| found.record.install.program.is_some())
+        .filter(|found| !crate::common::is_not_a_game(&found.record.title))
         .collect()
 }
 
@@ -263,6 +264,7 @@ mod tests {
         t.write("Games/_CommonRedist/readme.txt", "skip me");
         t.exe("Games/OnlyInstaller/unins000.exe", 2_000_000);
         t.exe("Games/LooseFile.exe", 2_000_000);
+        t.exe("Games/DS4Windows/DS4Windows.exe", 2_000_000);
 
         let found = custom_folder(&t.path().join("Games"));
         let titles: Vec<&str> = found.iter().map(|f| f.record.title.as_str()).collect();

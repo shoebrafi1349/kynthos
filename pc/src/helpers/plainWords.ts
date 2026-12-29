@@ -225,6 +225,7 @@ export const PlainWords = {
     downloadTitle: "Download it yourself",
     installedMyself: "I installed it myself",
     retryBody: "A short network problem sometimes fixes itself.",
+    retryBodyPermission: "Windows will ask once more. Choose Yes.",
     retryButton: "Try again",
     retryTitle: "Try again",
     sub: "Nothing on your PC was changed.",

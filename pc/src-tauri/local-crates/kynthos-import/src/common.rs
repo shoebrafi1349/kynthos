@@ -13,6 +13,24 @@ const STUB_SIZE_BYTES: u64 = 1_000_000;
 /// Words that introduce a number which is a version, not part of the title ("Build 123").
 const VERSION_WORDS: [&str; 4] = ["build", "update", "version", "ver"];
 
+/// Programs people keep next to their games, in Steam or a games folder, that are not games.
+const NOT_GAMES: [&str; 8] = [
+    "blender",
+    "ds4windows",
+    "lossless scaling",
+    "msi afterburner",
+    "obs studio",
+    "reshade",
+    "rivatuner statistics server",
+    "wallpaper engine",
+];
+
+/// True for a well known program that is not a game, so "Find my games" does not offer it.
+pub fn is_not_a_game(title: &str) -> bool {
+    let title = title.trim().to_lowercase();
+    NOT_GAMES.contains(&title.as_str())
+}
+
 /// Store files write paths with either slash; make them Windows style.
 pub fn win_path(raw: &str) -> PathBuf {
     PathBuf::from(raw.trim().replace('/', "\\"))

@@ -77,8 +77,7 @@ impl FailCode {
                  Nothing on your PC was changed."
             }
             FailCode::UacCancelled => {
-                "Windows asked for permission and the answer was No, so no changes were made. \
-                 Try again and choose Yes."
+                "Windows asked for permission and did not get a Yes, so no changes were made."
             }
             FailCode::InstallFailed => {
                 "Windows could not finish installing the streaming engine. \

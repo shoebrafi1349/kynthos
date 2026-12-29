@@ -10,6 +10,9 @@
       },
       "nsis": {
         "installMode": "perMachine",
+        "installerIcon": "./icons/icon.ico",
+        "headerImage": "./installer/header.bmp",
+        "sidebarImage": "./installer/sidebar.bmp",
         "installerHooks": "./installer/hooks.nsh"
       }
     },
@@ -35,7 +38,7 @@
   },
   "productName": "Kynthos",
   "mainBinaryName": "Kynthos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "app.kynthos.pc",
   "plugins": {
     "updater": {

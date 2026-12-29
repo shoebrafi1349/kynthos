@@ -11,7 +11,7 @@ import { tapRow } from "../../../helpers/tapRow";
 export default function AppCard(props: { onOpenDrawer: (drawer: "look" | "support" | "about") => void }): JSX.Element {
   const [startup, setStartup] = createSignal<StartupStatus | null>(null);
   const [gamehubSettings, setGamehubSettings] = createSignal<GamehubSettings | null>(null);
-  const [appVersion, setAppVersion] = createSignal("1.0.0");
+  const [appVersion, setAppVersion] = createSignal("1.0.1");
 
   onMount(async () => {
     try {
