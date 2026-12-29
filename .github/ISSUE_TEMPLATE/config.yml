@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/shoebrafi1349/kynthos/discussions
+    about: Ask for help, share your setup or suggest something.
